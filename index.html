@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometry Dash</title>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* Fullscreen container */
+        #container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Overlay loading screen */
+        #loadingOverlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000; /* black background */
+            color: #fff; /* white text */
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Hidden state */
+        #loadingOverlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Game iframe */
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="container">
+    <div id="loadingOverlay">Loading…</div>
+
+    <iframe
+        id="gameFrame"
+        src="https://1games.io/game/geometry-lite/"
+        allowfullscreen>
+    </iframe>
+</div>
+
+<script>
+    const overlay = document.getElementById("loadingOverlay");
+
+    // Wait 4 seconds then hide the overlay
+    setTimeout(() => {
+        overlay.classList.add("hidden");
+    }, 4000);
+</script>
+
+</body>
+</html>
